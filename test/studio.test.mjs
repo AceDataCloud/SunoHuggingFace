@@ -12,6 +12,7 @@ const defaults = {
   happyhorse: { mode: "generate", model: "happyhorse-1.1-t2v", prompt: "A horse running", resolution: "720P", ratio: "16:9", duration: 5 },
   "gpt-image": { mode: "generate", model: "gpt-image-2", prompt: "A blue teapot", count: 1, size: "1024x1024", quality: "auto", background: "auto", outputFormat: "png" },
   "nano-banana": { mode: "generate", model: "nano-banana-2-lite", prompt: "A yellow sculpture", count: 1, aspectRatio: "1:1", resolution: "1K" },
+  seedream: { mode: "generate", model: "doubao-seedream-5-0-lite-260128", prompt: "A fern illustration", size: "2K", outputFormat: "png" },
 };
 const fixtures = [];
 const remember = (slug, input) => { const value = prepareRequest(slug, input); fixtures.push({ slug, input, ...value }); return value; };
@@ -109,6 +110,18 @@ test("native payloads conform to existing single-source API schemas", () => {
   }
 });
 
+test("Seedream uses the native single-image contract and enforces model-specific options", () => {
+  const { mode, outputFormat, ...fields } = defaults.seedream;
+  assert.deepEqual(prepareRequest("seedream", { ...defaults.seedream, imageUrls: "https://example.org/stale.png" }), {
+    path: "/seedream/images", body: { ...fields, output_format: outputFormat, response_format: "url", async: true },
+  });
+  const pro = { ...defaults.seedream, model: "doubao-seedream-5-0-pro-260628", mode: "edit", size: "1.5K", imageUrls: "https://example.org/ref.png" };
+  assert.deepEqual(prepareRequest("seedream", pro).body.image, ["https://example.org/ref.png"]);
+  assert.throws(() => prepareRequest("seedream", { ...pro, size: "4K" }), /size for this Seedream model/);
+  assert.throws(() => prepareRequest("seedream", { ...pro, imageUrls: "" }), /authorized HTTPS reference URLs/);
+  assert.throws(() => prepareRequest("seedream", { ...pro, imageUrls: Array(11).fill("https://example.org/ref.png") }), /1–10/);
+});
+
 test("all media clients use fixed native paths and same-ID retrieval, with no paid retries", async () => {
   for (const slug of Object.keys(PROFILES)) {
     const calls = [], client = createMediaClient(slug, async (url, options) => {
@@ -199,7 +212,7 @@ test("reference URLs or prompts cannot leak the API credential through a media r
   assert.equal(calls, 0);
 });
 
-test("four applications use local modules, no storage/HTML injection or auto polling", () => {
+test("static apps use local modules, no storage/HTML injection or auto polling", () => {
   const app = readFileSync(new URL("../studio/app.mjs", import.meta.url), "utf8");
   assert.doesNotMatch(app, /innerHTML|localStorage|sessionStorage|document\.cookie|setInterval|setTimeout/);
   const html = readFileSync(new URL("../studio/index.html", import.meta.url), "utf8");

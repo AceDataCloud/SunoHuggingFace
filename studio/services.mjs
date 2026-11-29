@@ -4,6 +4,10 @@ import { ServiceError, safeMediaUrl } from "../client.mjs";
 const choices = (items) => items.map((value) => ({ value, label: value }));
 const field = (key, label, type, extra = {}) => ({ key, label, type, ...extra });
 const ratios = ["16:9", "9:16", "1:1", "4:3", "3:4"];
+const seedreamModels = {
+  "doubao-seedream-5-0-lite-260128": { sizes: ["2K", "3K", "4K"], references: 14 },
+  "doubao-seedream-5-0-pro-260628": { sizes: ["1K", "1.5K", "2K"], references: 10 },
+};
 
 export const PROFILES = Object.freeze({
   acemusic: {
@@ -112,6 +116,20 @@ export const PROFILES = Object.freeze({
       field("resolution", "Resolution", "select", { options: choices(["1K", "2K", "4K"]), value: "1K" })],
     scope: "Generate and edit retain separate actions. Editing requires your own authorized reference URLs. This app bounds references to four; no local upload or unrequested alternate model.",
   },
+  seedream: {
+    name: "Seedream", slug: "seedream", emoji: "🎨", media: "image",
+    title: "Seedream by Ace Data Cloud", tags: ["seedream", "image-generation", "image-editing", "acedatacloud"],
+    description: "Generate or edit a single Seedream image and retrieve the original task.",
+    generationPaths: ["/seedream/images"], taskPath: "/seedream/tasks",
+    modes: choices(["generate", "edit"]),
+    models: { all: choices(Object.keys(seedreamModels)) },
+    example: "A botanical illustration of a fern curling open on textured paper.",
+    fields: [field("prompt", "Image description or edit instruction", "textarea", { required: true }),
+      field("imageUrls", "Authorized HTTPS references, one per line (Lite: 1–14, Pro: 1–10)", "textarea", { modes: ["edit"], required: true }),
+      field("size", "Output size (Lite: 2K–4K, Pro: 1K–2K)", "select", { options: choices(["1K", "1.5K", "2K", "3K", "4K"]), value: "2K" }),
+      field("outputFormat", "Output format", "select", { options: choices(["png", "jpeg"]), value: "png" })],
+    scope: "Use a single-image prompt or authorized HTTPS references. A successful submission returns a task ID for later lookup. For related image sets or layer decomposition, use the Seedream API guide.",
+  },
 });
 
 function need(condition, message) { if (!condition) throw new ServiceError(message); }
@@ -186,6 +204,11 @@ export function prepareRequest(slug, input) {
       path = profile.generationPaths[1]; body.image = referenceUrls(input.imageUrls, 1, 16);
       body.input_fidelity = pick(input.inputFidelity, ["low", "high"], "input fidelity");
     }
+  } else if (slug === "seedream") {
+    const limits = seedreamModels[model];
+    body = { model, prompt, size: pick(input.size, limits.sizes, "size for this Seedream model"),
+      output_format: pick(input.outputFormat, ["png", "jpeg"], "output format"), response_format: "url", async: true };
+    if (mode === "edit") body.image = referenceUrls(input.imageUrls, 1, limits.references);
   } else {
     body = { action: mode, model, prompt, count: integer(input.count, 1, 4, "image count"),
       aspect_ratio: pick(input.aspectRatio, ["1:1", "3:2", "2:3", "16:9", "9:16", "4:3", "3:4"], "ratio"),
