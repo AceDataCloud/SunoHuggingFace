@@ -54,3 +54,19 @@ test("ACE Music recovers lyrics and rejects mismatched task identity", async () 
   assert.deepEqual(result.media, [{ title: "Night", kind: "lyrics", text: "First line\nChorus" }]);
   assert.throws(() => normalizeMedia({ id: "original", response: { task_id: "other" } }, "acemusic", "original", true));
 });
+
+test("reference asset import, list, lookup and use preserve the wire contract", async () => {
+  const asset={id:"owned-asset",type:"midi",name:"Melody",status:"available"};
+  assert.deepEqual(make({mode:"assetUpload",assetType:"midi",assetUrl:"https://example.org/song.mid"}),{path:"/acemusic/assets",body:{action:"upload",type:"midi",url:"https://example.org/song.mid",async:true}});
+  assert.equal(make({mode:"idea",model,prompt:"Use the melody",assetId:asset.id,assetType:"midi"}).body.asset_id,asset.id);
+  assert.throws(()=>make({mode:"idea",model,prompt:"Song",assetType:"midi"}));
+  const calls=[];
+  const client=createMediaClient("acemusic",async (url,options)=>{
+    const req=JSON.parse(options.body);calls.push(req);assert.equal(url,"https://api.acedata.cloud/acemusic/assets");
+    return {ok:true,json:async()=> req.id ? {success:true,data:asset} : {count:1,items:[asset]}};
+  });
+  assert.equal((await client.assets("fixture-credential","", "midi",2))[0].assetId,asset.id);
+  assert.equal((await client.assets("fixture-credential",asset.id))[0].assetType,"midi");
+  assert.deepEqual(calls,[{action:"retrieve",page:2,page_size:20,type:"midi"},{action:"retrieve",id:asset.id}]);
+  assert.equal(normalizeMedia({id:"job",state:"succeeded",response:{data:asset}}, "acemusic","job",true).media[0].kind,"asset");
+});
