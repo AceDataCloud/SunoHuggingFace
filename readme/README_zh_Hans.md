@@ -4,6 +4,8 @@
 
 **2026-10-19状态：产品PR已合并，[v0.2.0五项独立包已正式发布](https://github.com/AceDataCloud/SunoHuggingFace/releases/tag/v0.2.0)，含取消/失败终态优先级修复；尚无已验证的公开HF Space。** 未真实发起付费生成、验证搜索安装或证明Ace进入官方服务商列表。当前缺现有公司HF身份/Space写权限的可用授权，不能据此认定公司无账号；[精确续发步骤](../docs/ACCOUNT_AND_RELEASE.md)。[英文说明](../README.md) · [当前价格](https://platform.acedata.cloud/models?utm_source=huggingface&utm_medium=referral&utm_campaign=evergreen)。
 
+独立的 [Wan Space 候选](../spaces/wan/README_zh_Hans.md) 支持提交单次 `wan2.6-t2v` 生成请求，并按原始任务 ID 查询结果。运行 `python3 scripts/build_spaces.py` 构建其压缩包。
+
 ## 1. 找到正确入口
 
 发布后在 [HF Spaces 搜索 Suno](https://huggingface.co/spaces?search=suno)，核对标题 **Suno by Ace Data Cloud** 与已验证的 Ace 发布者。现在只有源码，不把其他同名 Space 当成本集成。公开 Static Space 可直接打开，或用 **⋮ → Duplicate this Space** 复制到自己的既有账号；静态托管无需付费计划，Ace API 生成另收费。本静态入口没有 MCP badge，不能声称已进入 MCP 工具目录。
@@ -54,10 +56,6 @@ HF 界面尚待协调者串行实拍；此处不拿参考图或测试日志冒�
 ## 开发与发布
 
 `npm test` 跑 Node 默认发现测试，`npm run check` 检查入口和三项 UTM。`python3 scripts/package_space.py` 只打包，不上传、不部署。HF 现有组织、只限目标 Space 的凭据与审核门槛见 [PUBLISHING.md](../docs/PUBLISHING.md)。不为数量批量复制同类 Space。
-
-## Wan 独立 Space 候选
-
-运行 `python3 scripts/build_spaces.py` 构建独立的 Wan 压缩包。应用展示 Wan 产品图，提交单次 `wan2.6-t2v` 生成请求，并按原始任务 ID 查询结果。 [Wan 使用指南](../spaces/wan/README_zh_Hans.md)
 
 ## 其余四个独立服务入口
 
