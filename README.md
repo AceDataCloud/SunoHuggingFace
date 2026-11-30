@@ -98,6 +98,8 @@ No runtime dependencies or server. Run `npm test` and `npm run check`. Build a r
 
 Build the separate Wan archive with `python3 scripts/build_spaces.py`. The app shows Wan product artwork, submits one `wan2.6-t2v` request, and retrieves the original task ID. [Wan setup guide](spaces/wan/README.md)
 
+The same build produces a separate Veo archive for text and first-frame or first-and-last-frame generation with Veo 3.1 or Veo 3.1 Fast. [Veo setup guide](spaces/veo/README.md)
+
 ## Additional independent service Space candidates
 
 The canonical source builds independent service apps with their own HF metadata,

@@ -25,6 +25,12 @@ jobs:
           name: wan-static-space
           path: artifacts/wan-static-space.zip
           if-no-files-found: error
+      - name: Make the standalone Veo candidate available for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: veo-static-space
+          path: artifacts/veo-static-space.zip
+          if-no-files-found: error
       - name: Make the standalone ACE Music Space available for download
         uses: actions/upload-artifact@v4
         with:

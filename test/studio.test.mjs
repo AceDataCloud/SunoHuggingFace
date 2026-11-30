@@ -8,6 +8,7 @@ import { createMediaClient, normalizeMedia } from "../studio/runtime.mjs";
 const secret = "fixture-api-token-not-real";
 const defaults = {
   wan: { mode: "text", model: "wan2.6-t2v", prompt: "A paper boat at sunrise" },
+  veo: { mode: "text", model: "veo31-fast", prompt: "A mug by a window", ratio: "16:9" },
   acemusic: { mode: "idea", model: "acemusic-v1.1", prompt: "A night train song" },
   seedance: { mode: "text", model: "doubao-seedance-2-0-fast-260128", prompt: "A mug in sunlight", resolution: "480p", ratio: "16:9", duration: 5, generateAudio: false },
   happyhorse: { mode: "generate", model: "happyhorse-1.1-t2v", prompt: "A horse running", resolution: "720P", ratio: "16:9", duration: 5 },
