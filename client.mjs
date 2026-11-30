@@ -92,7 +92,7 @@ export function normalizeResult(raw, requestedTaskId = "", retrieved = false) {
 // Shared fixed-origin transport for all independently packaged media Spaces.
 export async function requestJson(fetchImpl, path, token, payload, submission) {
     if (!new Set(["/wan/videos", "/wan/tasks", "/acemusic/audios", "/acemusic/lyrics", "/acemusic/tasks", "/acemusic/assets", "/suno/audios", "/suno/tasks", "/seedance/videos", "/seedance/tasks",
-      "/happyhorse/videos", "/happyhorse/tasks", "/openai/images/generations",
+      "/happyhorse/videos", "/happyhorse/tasks", "/veo/videos", "/veo/tasks", "/openai/images/generations",
       "/openai/images/edits", "/openai/tasks", "/nano-banana/images", "/nano-banana/tasks", "/seedream/images", "/seedream/tasks"]).has(path)) {
       throw new ServiceError("Unsupported service route.");
     }

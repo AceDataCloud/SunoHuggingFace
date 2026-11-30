@@ -6,6 +6,8 @@
 
 独立的 [Wan Space 候选](../spaces/wan/README_zh_Hans.md) 支持提交单次 `wan2.6-t2v` 生成请求，并按原始任务 ID 查询结果。运行 `python3 scripts/build_spaces.py` 构建其压缩包。
 
+同一构建还会生成 [Veo 独立候选](../spaces/veo/README_zh_Hans.md)，支持 Veo 3.1 和 Veo 3.1 Fast 的文生视频、首帧和首尾帧模式。
+
 ## 1. 找到正确入口
 
 发布后在 [HF Spaces 搜索 Suno](https://huggingface.co/spaces?search=suno)，核对标题 **Suno by Ace Data Cloud** 与已验证的 Ace 发布者。现在只有源码，不把其他同名 Space 当成本集成。公开 Static Space 可直接打开，或用 **⋮ → Duplicate this Space** 复制到自己的既有账号；静态托管无需付费计划，Ace API 生成另收费。本静态入口没有 MCP badge，不能声称已进入 MCP 工具目录。

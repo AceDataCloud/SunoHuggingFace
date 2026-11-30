@@ -21,6 +21,20 @@ export const PROFILES = Object.freeze({
     fields: [field("prompt", "Describe the video", "textarea", { required: true })],
     scope: "Submit one five-second, 720P, 16:9 video with Wan 2.6 Text to Video. Save its task ID and use the same ID to retrieve the result.",
   },
+  veo: {
+    name: "Veo", slug: "veo", emoji: "📽️", media: "video", artwork: "assets/veo.jpg",
+    title: "Veo by Ace Data Cloud", tags: ["veo", "video-generation", "image-to-video", "acedatacloud"],
+    description: "Create a Veo video from text or one or two authorized frames.",
+    generationPaths: ["/veo/videos"], taskPath: "/veo/tasks",
+    modes: [{ value: "text", label: "Text to video" }, { value: "frames", label: "First or first and last frames" }],
+    models: { all: choices(["veo31-fast", "veo31"]) },
+    example: "A ceramic mug by a window. The camera slowly approaches as steam rises.",
+    fields: [field("prompt", "Describe the video", "textarea", { required: true }),
+      field("firstFrame", "First-frame HTTPS image URL", "url", { modes: ["frames"], required: true }),
+      field("lastFrame", "Optional last-frame HTTPS image URL", "url", { modes: ["frames"] }),
+      field("ratio", "Aspect ratio", "select", { options: choices(["16:9", "9:16"]), value: "16:9" })],
+    scope: "Choose Veo 3.1 or Veo 3.1 Fast for a 720p text or frame-based video. Save the original task ID to retrieve its result.",
+  },
   acemusic: {
     name: "ACE Music", slug: "acemusic", emoji: "🎵", media: "audio",
     title: "ACE Music by Ace Data Cloud", tags: ["acemusic", "music-generation", "audio", "acedatacloud"],
@@ -167,6 +181,12 @@ export function prepareRequest(slug, input) {
   let body, path = profile.generationPaths[0];
   if (slug === "wan") {
     body = { model, action: "text2video", prompt, duration: 5, resolution: "720P", ratio: "16:9", async: true };
+  } else if (slug === "veo") {
+    body = { model, action: mode === "text" ? "text2video" : "image2video", prompt,
+      aspect_ratio: pick(input.ratio, ["16:9", "9:16"], "aspect ratio"), async: true };
+    if (mode === "frames") {
+      body.image_urls = referenceUrls([input.firstFrame, ...(input.lastFrame ? [input.lastFrame] : [])], 1, 2);
+    }
   } else if (slug === "seedance") {
     const resolution = pick(input.resolution, ["480p", "720p", "1080p", "4k"], "resolution");
     const standard = model === "doubao-seedance-2-0-260128", v25 = model === "doubao-seedance-2-5-260628";

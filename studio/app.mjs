@@ -17,7 +17,7 @@ if (profile.artwork) {
 }
 $("scope").textContent = profile.scope;
 $("allowed-apis").textContent = "Allowed APIs: " + [...profile.generationPaths, profile.taskPath].join(", ");
-for (const [id, route] of [["token-link", "console/applications"], ["price-link", ["acemusic", "wan"].includes(slug) ? "services/" + slug : "models"]]) {
+for (const [id, route] of [["token-link", "console/applications"], ["price-link", ["acemusic", "wan", "veo"].includes(slug) ? "services/" + slug : "models"]]) {
   const url = new URL("https://platform.acedata.cloud/" + route);
   Object.entries({ utm_source: "huggingface", utm_medium: "referral", utm_campaign: "evergreen" }).forEach(([k, v]) => url.searchParams.set(k, v));
   $(id).href = url.href; $(id).target = "_blank"; $(id).rel = "noopener noreferrer";
