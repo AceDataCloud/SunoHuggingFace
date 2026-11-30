@@ -19,6 +19,12 @@ jobs:
         run: |
           python3 scripts/build_spaces.py
           python3 scripts/check_space_packages.py
+      - name: Make the standalone Wan candidate available for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: wan-static-space
+          path: artifacts/wan-static-space.zip
+          if-no-files-found: error
       - name: Make the standalone ACE Music Space available for download
         uses: actions/upload-artifact@v4
         with:

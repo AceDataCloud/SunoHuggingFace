@@ -36,6 +36,8 @@ for slug, profile in profiles.items():
     for name in ["get-api-key-en.png", "create-api-key-en.png"]:
         (target / "assets").mkdir(exist_ok=True)
         shutil.copy2(root / "assets" / name, target / "assets" / name)
+    if artwork := profile.get("artwork"):
+        shutil.copy2(root / artwork, target / artwork)
     for name in ["README.md", "README_zh_Hans.md"]:
         # Source docs use ../../ to reference the common assets/docs; packaged
         # README lives at root with those same paths, without duplicated prose.

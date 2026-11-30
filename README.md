@@ -94,6 +94,10 @@ Use the task/trace ID to reconcile the actual charge in Ace history. No paid-gen
 
 No runtime dependencies or server. Run `npm test` and `npm run check`. Build a release archive with `python3 scripts/package_space.py`; this packages a Static Space and **does not upload or deploy** it. [Contribution rules](AGENTS.md), [API/source contract](docs/API_CONTRACT.md), [release checklist](docs/PUBLISHING.md).
 
+## Wan Static Space candidate
+
+Build the separate Wan archive with `python3 scripts/build_spaces.py`. The app shows Wan product artwork, submits one `wan2.6-t2v` request, and retrieves the original task ID. [Wan setup guide](spaces/wan/README.md)
+
 ## Additional independent service Space candidates
 
 The canonical source builds independent service apps with their own HF metadata,

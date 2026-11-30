@@ -8,9 +8,16 @@ if (!profile) throw new Error("Invalid packaged service profile.");
 const client = createMediaClient(slug);
 const session = new TaskSession(client);
 $("title").textContent = profile.title; $("description").textContent = profile.description;
+if (profile.artwork) {
+  const artwork = document.createElement("img");
+  artwork.src = profile.artwork;
+  artwork.alt = "";
+  artwork.className = "product-artwork";
+  $("title").closest("header").prepend(artwork);
+}
 $("scope").textContent = profile.scope;
 $("allowed-apis").textContent = "Allowed APIs: " + [...profile.generationPaths, profile.taskPath].join(", ");
-for (const [id, route] of [["token-link", "console/applications"], ["price-link", slug === "acemusic" ? "services/acemusic" : "models"]]) {
+for (const [id, route] of [["token-link", "console/applications"], ["price-link", ["acemusic", "wan"].includes(slug) ? "services/" + slug : "models"]]) {
   const url = new URL("https://platform.acedata.cloud/" + route);
   Object.entries({ utm_source: "huggingface", utm_medium: "referral", utm_campaign: "evergreen" }).forEach(([k, v]) => url.searchParams.set(k, v));
   $(id).href = url.href; $(id).target = "_blank"; $(id).rel = "noopener noreferrer";

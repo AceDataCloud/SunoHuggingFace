@@ -10,6 +10,17 @@ const seedreamModels = {
 };
 
 export const PROFILES = Object.freeze({
+  wan: {
+    name: "Wan", slug: "wan", emoji: "🎞️", media: "video", artwork: "assets/wan.png",
+    title: "Wan by Ace Data Cloud", tags: ["wan", "video-generation", "text-to-video", "acedatacloud"],
+    description: "Create a short Wan 2.6 video from text and retrieve the original task.",
+    generationPaths: ["/wan/videos"], taskPath: "/wan/tasks",
+    modes: [{ value: "text", label: "Text to video" }],
+    models: { all: choices(["wan2.6-t2v"]) },
+    example: "A paper boat drifting down a narrow canal at sunrise.",
+    fields: [field("prompt", "Describe the video", "textarea", { required: true })],
+    scope: "Submit one five-second, 720P, 16:9 video with Wan 2.6 Text to Video. Save its task ID and use the same ID to retrieve the result.",
+  },
   acemusic: {
     name: "ACE Music", slug: "acemusic", emoji: "🎵", media: "audio",
     title: "ACE Music by Ace Data Cloud", tags: ["acemusic", "music-generation", "audio", "acedatacloud"],
@@ -154,7 +165,9 @@ export function prepareRequest(slug, input) {
   const model = pick(input.model, (profile.models[mode] || profile.models.all).map((x) => x.value), "model");
   const prompt = text(input.prompt, slug === "seedance" ? 1000 : 10000);
   let body, path = profile.generationPaths[0];
-  if (slug === "seedance") {
+  if (slug === "wan") {
+    body = { model, action: "text2video", prompt, duration: 5, resolution: "720P", ratio: "16:9", async: true };
+  } else if (slug === "seedance") {
     const resolution = pick(input.resolution, ["480p", "720p", "1080p", "4k"], "resolution");
     const standard = model === "doubao-seedance-2-0-260128", v25 = model === "doubao-seedance-2-5-260628";
     need(standard || (v25 ? resolution !== "4k" : ["480p", "720p"].includes(resolution)), "Resolution is not supported by the selected Seedance model.");
