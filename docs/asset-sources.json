@@ -19,5 +19,12 @@
     "git_blob_sha": "5ed3bc72fe02d2eadf2024ca315003afa2bf9fc8",
     "date": "2026-11-22 acquisition contract update",
     "scope": "Unmodified existing asset/contract"
+  },
+  {
+    "file": "assets/wan.png",
+    "url": "https://cdn.acedata.cloud/a033884259.png",
+    "sha256": "32d9897f4315f7f57456a47943e9f4567abe55dba10dd2e443617c89062a4aa4",
+    "date": "2026-11-30 verified against the Wan service asset",
+    "scope": "Wan product identification in the independent Space"
   }
 ]

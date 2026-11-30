@@ -2,6 +2,7 @@
 body { margin: 0; background: light-dark(#f4f6fa, #111827); color: light-dark(#162238, #e5e7eb); }
 main { max-width: 850px; margin: auto; padding: 28px 18px 48px; }
 header { display: flex; gap: 16px; align-items: center; }
+header .product-artwork { width: 56px; height: 56px; object-fit: contain; }
 h1 { font-size: 1.9rem; line-height: 1.2; margin: 0; }
 h2 { font-size: 1.25rem; }
 header p { margin-bottom: 0; }
