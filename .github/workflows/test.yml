@@ -25,3 +25,9 @@ jobs:
           name: acemusic-static-space
           path: artifacts/acemusic-static-space.zip
           if-no-files-found: error
+      - name: Make the standalone Seedream candidate available for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: seedream-static-space
+          path: artifacts/seedream-static-space.zip
+          if-no-files-found: error

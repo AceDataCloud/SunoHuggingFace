@@ -96,9 +96,8 @@ No runtime dependencies or server. Run `npm test` and `npm run check`. Build a r
 
 ## Additional independent service Space candidates
 
-The same canonical source now builds four **separate service apps**, each with its own
-HF metadata, native parameters, bilingual onboarding and terminal video/image UI.
-This root entry remains the focused Suno app, not an all-services selector.
+The canonical source builds independent service apps with their own HF metadata,
+native parameters, bilingual onboarding, and result views.
 
 | Independent entry | Native workflow | Source metadata/guide |
 |---|---|---|
@@ -106,12 +105,12 @@ This root entry remains the focused Suno app, not an all-services selector.
 | HappyHorse by Ace Data Cloud | text/image/reference/video-edit actions with matched models → video | [HappyHorse](spaces/happyhorse/README.md) |
 | GPT Image by Ace Data Cloud | separate generation/JSON-URL edit → image gallery | [GPT Image](spaces/gpt-image/README.md) |
 | Nano Banana by Ace Data Cloud | generate/edit, own references/count/ratio/resolution → gallery | [Nano Banana](spaces/nano-banana/README.md) |
+| ACE Music by Ace Data Cloud | songs, lyrics, references, covers and original-task lookup | [ACE Music](spaces/acemusic/README.md) |
+| Seedream by Ace Data Cloud | single-image generation and reference editing with 5.0 Lite/Pro | [Seedream](spaces/seedream/README.md) |
 
-Run `python3 scripts/build_spaces.py` to build all four independent directories/zips;
-`python3 scripts/check_space_packages.py` verifies imports, documentation and exact
-shared runtime. No upload, account creation, local browser service or paid request.
-All five candidates share a single fixed-origin transport/task-session source.
-No MCP/SDK implementation is copied. [Policy/publication boundary](docs/TOP5_PUBLISHING.md).
-HF listings, normal installation, live media and billing remain unverified for all five.
+Run `python3 scripts/build_spaces.py` to package the independent apps offline.
+`python3 scripts/check_space_packages.py` verifies local imports, documentation and
+the shared fixed-origin transport and task session. [Policy/publication boundary](docs/TOP5_PUBLISHING.md).
+Hugging Face listings, live media and billing still require verification.
 
 [Source](https://github.com/AceDataCloud/SunoHuggingFace) · [Issues](https://github.com/AceDataCloud/SunoHuggingFace/issues) · dev@acedata.cloud
