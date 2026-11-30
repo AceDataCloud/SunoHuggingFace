@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" data-service="serp">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://api.acedata.cloud; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Google Search by Ace Data Cloud</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="search.mjs"></script>
+</head>
+<body><main>
+  <header>
+    <img class="product-artwork" src="assets/serp.png" alt="">
+    <div><h1>Google Search by Ace Data Cloud</h1><p>Search the web and open the original results.</p></div>
+  </header>
+  <nav aria-label="Setup">
+    <a href="https://platform.acedata.cloud/console/applications?utm_source=huggingface&amp;utm_medium=referral&amp;utm_campaign=evergreen">Get an Ace API key</a>
+    <a href="https://platform.acedata.cloud/services/serp?utm_source=huggingface&amp;utm_medium=referral&amp;utm_campaign=evergreen">Current pricing</a>
+    <a href="README_zh_Hans.md">中文指南</a>
+  </nav>
+  <section>
+    <h2>Search</h2>
+    <form id="search-form">
+      <label for="token">Ace application API key</label>
+      <input id="token" type="password" autocomplete="off" required>
+      <button id="clear-token" type="button" class="secondary">Clear key</button>
+      <label for="query">Search query</label>
+      <input id="query" type="search" maxlength="2048" autocomplete="off" required>
+      <label for="page">Results page</label>
+      <input id="page" type="number" min="1" max="100" value="1" required>
+      <label class="checkbox"><input id="acknowledge" type="checkbox" required> I reviewed the current price and authorize this search.</label>
+      <button id="search" type="submit">Search once</button>
+    </form>
+  </section>
+  <section>
+    <h2>Web results</h2>
+    <p id="status" role="status" aria-live="polite">Enter a query to search.</p>
+    <ol id="results"></ol>
+  </section>
+  <footer><a href="PRIVACY.md">Privacy</a> · <a href="https://github.com/AceDataCloud/SunoHuggingFace">Source</a></footer>
+</main></body>
+</html>

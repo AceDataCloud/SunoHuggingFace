@@ -8,6 +8,8 @@
 
 同一构建还会生成 [Veo 独立候选](../spaces/veo/README_zh_Hans.md)，支持 Veo 3.1 和 Veo 3.1 Fast 的文生视频、首帧和首尾帧模式。
 
+[Google Search](../spaces/serp/README_zh_Hans.md) 也有自己的静态搜索包，支持网页结果翻页和打开原始链接。
+
 ## 1. 找到正确入口
 
 发布后在 [HF Spaces 搜索 Suno](https://huggingface.co/spaces?search=suno)，核对标题 **Suno by Ace Data Cloud** 与已验证的 Ace 发布者。现在只有源码，不把其他同名 Space 当成本集成。公开 Static Space 可直接打开，或用 **⋮ → Duplicate this Space** 复制到自己的既有账号；静态托管无需付费计划，Ace API 生成另收费。本静态入口没有 MCP badge，不能声称已进入 MCP 工具目录。

@@ -31,6 +31,12 @@ jobs:
           name: veo-static-space
           path: artifacts/veo-static-space.zip
           if-no-files-found: error
+      - name: Make the standalone Google Search candidate available for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: serp-static-space
+          path: artifacts/serp-static-space.zip
+          if-no-files-found: error
       - name: Make the standalone ACE Music Space available for download
         uses: actions/upload-artifact@v4
         with:

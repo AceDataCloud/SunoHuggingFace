@@ -100,6 +100,8 @@ Build the separate Wan archive with `python3 scripts/build_spaces.py`. The app s
 
 The same build produces a separate Veo archive for text and first-frame or first-and-last-frame generation with Veo 3.1 or Veo 3.1 Fast. [Veo setup guide](spaces/veo/README.md)
 
+Google Search has its own static archive with paginated web results and direct links. [Google Search setup guide](spaces/serp/README.md)
+
 ## Additional independent service Space candidates
 
 The canonical source builds independent service apps with their own HF metadata,

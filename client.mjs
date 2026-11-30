@@ -89,9 +89,9 @@ export function normalizeResult(raw, requestedTaskId = "", retrieved = false) {
   return { status: failed ? "failed" : complete ? "succeeded" : "pending", taskId: id, traceId, tracks };
 }
 
-// Shared fixed-origin transport for all independently packaged media Spaces.
+// Shared fixed-origin transport for the independently packaged Spaces.
 export async function requestJson(fetchImpl, path, token, payload, submission) {
-    if (!new Set(["/wan/videos", "/wan/tasks", "/acemusic/audios", "/acemusic/lyrics", "/acemusic/tasks", "/acemusic/assets", "/suno/audios", "/suno/tasks", "/seedance/videos", "/seedance/tasks",
+    if (!new Set(["/serp/google", "/wan/videos", "/wan/tasks", "/acemusic/audios", "/acemusic/lyrics", "/acemusic/tasks", "/acemusic/assets", "/suno/audios", "/suno/tasks", "/seedance/videos", "/seedance/tasks",
       "/happyhorse/videos", "/happyhorse/tasks", "/veo/videos", "/veo/tasks", "/openai/images/generations",
       "/openai/images/edits", "/openai/tasks", "/nano-banana/images", "/nano-banana/tasks", "/seedream/images", "/seedream/tasks"]).has(path)) {
       throw new ServiceError("Unsupported service route.");
@@ -106,7 +106,8 @@ export async function requestJson(fetchImpl, path, token, payload, submission) {
         redirect: "error", referrerPolicy: "no-referrer", signal: AbortSignal.timeout(60000),
       });
     } catch {
-      throw new ServiceError(submission ?
+      throw new ServiceError(path === "/serp/google" ?
+        "Connection interrupted. Search outcome is unknown. Check Ace request history before trying again." : submission ?
         "Connection interrupted. Submission outcome is unknown. Inspect Ace request history before another generation." :
         "Connection interrupted. Query the same task ID again later.", null, submission);
     }
