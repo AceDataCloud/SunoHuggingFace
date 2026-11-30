@@ -29,7 +29,13 @@ for build in builds:
                 normalized = posixpath.normpath(str(PurePosixPath(name).parent / unquote(parsed.path)))
                 assert normalized in names, (build["slug"], name, target, normalized)
                 links += 1
-        for shared in ["client.mjs", "styles.css", "studio/app.mjs", "studio/runtime.mjs", "studio/services.mjs"]:
+        shared_files = ["client.mjs", "styles.css"]
+        if build["slug"] == "serp":
+            assert archive.read("search.mjs") == (root / "search.mjs").read_bytes()
+            assert not any(name.startswith("studio/") for name in names)
+        else:
+            shared_files.extend(["studio/app.mjs", "studio/runtime.mjs", "studio/services.mjs"])
+        for shared in shared_files:
             assert archive.read(shared) == (root / shared).read_bytes(), shared
         results.append({"slug": build["slug"], "files": len(names), "relative_links_and_imports": links,
                         "standalone": True, "shared_runtime_matches": True})

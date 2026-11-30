@@ -8,7 +8,7 @@ root = Path(__file__).resolve().parents[1]
 names = {"acemusic": "ACE Music", "seedance": "Seedance", "happyhorse": "HappyHorse", "gpt-image": "GPT Image", "nano-banana": "Nano Banana", "seedream": "Seedream"}
 contract = json.loads((root / "docs/attribution-contract.json").read_text())["contract"]
 count = 0
-for slug, name in (names | {"wan": "Wan", "veo": "Veo"}).items():
+for slug, name in (names | {"wan": "Wan", "veo": "Veo", "serp": "Google Search"}).items():
     folder = root / "spaces" / slug
     text = (folder / "README.md").read_text()
     frontmatter = text.split("---", 2)[1]

@@ -10,6 +10,7 @@ sharing `client.mjs` transport/state. Do not copy or modify shared MCP/SDK sourc
   Each profile's generation/edit path is separate from same-ID retrieval. Never
   retry generation or replace models. Test each service's native contract.
 - Default UI is task lookup. Generation requires explicit cost acknowledgment.
+- Google Search uses its own synchronous form and confirms the cost before each query.
 - Tokens stay in the password input/browser memory. Never persist, log, include
   them in a URL, export, or echo them in result/error text. No shared owner token.
 - No network generation in tests. Fixtures are synthetic, and do not prove live use.
