@@ -12,9 +12,7 @@
 
 ![真实已脱敏控制台：复制或管理Token](../../assets/get-api-key-en.png)
 
-专用名填 **Hugging Face Seedance**，历史图Dify tutorial保留原样，需改成自己的名字。Allowed APIs若启用，允许 `/seedance/videos, /seedance/tasks`。不要用platform-管理Token；只复制Token字符串，不带Bearer、引号和脱敏占位。
-
-![真实已脱敏控制台：创建专用Key，历史名称保留](../../assets/create-api-key-en.png)
+专用名填 **Hugging Face Seedance**。Allowed APIs若启用，允许 `/seedance/videos, /seedance/tasks`。不要用platform-管理Token；只复制Token字符串，不带Bearer、引号和脱敏占位。
 
 图来自SunoDify固定提交，2026-10-18取回，实际拍摄日期未记录；不是HF安装或首用证明。[来源](../../docs/asset-sources.json)。
 

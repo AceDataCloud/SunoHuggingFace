@@ -39,7 +39,7 @@ for slug, profile in profiles.items():
         for name in ["services.mjs", "runtime.mjs", "app.mjs", "acemusic.mjs"]:
             (target / "studio").mkdir(exist_ok=True)
             shutil.copy2(root / "studio" / name, target / "studio" / name)
-    for name in ["get-api-key-en.png", "create-api-key-en.png"]:
+    for name in ["get-api-key-en.png"]:
         (target / "assets").mkdir(exist_ok=True)
         shutil.copy2(root / "assets" / name, target / "assets" / name)
     if artwork := profile.get("artwork"):
