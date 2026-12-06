@@ -31,11 +31,9 @@ Open [Ace Applications](https://platform.acedata.cloud/console/applications?utm_
 
 ![Actual redacted Ace Console copy/manage API Key](../../assets/get-api-key-en.png)
 
-Create an optional dedicated credential named **Hugging Face GPT Image**. The unchanged historical image says Dify tutorial; use your own name. If Allowed APIs is enabled, include `/openai/images/generations, /openai/images/edits, /openai/tasks`. A `platform-...` management token is not an application API token. Paste only the Token, without Bearer, quotes or redaction marks.
+Create an optional dedicated credential named **Hugging Face GPT Image**. Use your own name. If Allowed APIs is enabled, include `/openai/images/generations, /openai/images/edits, /openai/tasks`. A `platform-...` management token is not an application API token. Paste only the Token, without Bearer, quotes or redaction marks.
 
-![Actual redacted Ace Console create-key dialog; historical name retained](../../assets/create-api-key-en.png)
-
-Real Console screenshots from SunoDify fixed commit8d3d03570e73324220f111f7fe343da0792a8071, fetched2026-10-18. Actual capture date unrecorded. They are not HF installation or successful-run images; credentials/balance are redacted. [Provenance](../../docs/asset-sources.json).
+Real Console screenshot from SunoDify fixed commit8d3d03570e73324220f111f7fe343da0792a8071, fetched2026-10-18. Actual capture date unrecorded. It shows the Ace console; credentials/balance are redacted. [Provenance](../../docs/asset-sources.json).
 
 ## 3. Paste it in this Space
 

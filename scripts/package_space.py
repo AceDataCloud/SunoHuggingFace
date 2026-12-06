@@ -6,7 +6,7 @@ root = Path(__file__).resolve().parents[1]
 output = root / "artifacts/suno-static-space.zip"
 output.parent.mkdir(exist_ok=True)
 paths = ["README.md", "AGENTS.md", "index.html", "client.mjs", "app.mjs", "styles.css", "LICENSE", "PRIVACY.md",
-         "readme/README_zh_Hans.md", "assets/get-api-key-en.png", "assets/create-api-key-en.png",
+         "readme/README_zh_Hans.md", "assets/get-api-key-en.png",
          "docs/asset-sources.json", "docs/attribution-contract.json", "docs/PUBLISHING.md",
          "docs/VALIDATION.md", "docs/API_CONTRACT.md"]
 # Keep source-catalog links in the root Suno README resolvable in the archive.
