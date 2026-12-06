@@ -16,11 +16,9 @@
 
 ![真实 Ace 控制台：复制或管理已脱敏的 Key](../assets/get-api-key-en.png)
 
-4. 在 **Manage Keys → Create** 输入名称 `Hugging Face Suno`。历史图中名字是 `Dify tutorial`，请改为自己的名称。按需设到期和使用限制；开启 **Allowed APIs** 时须同时允许 `/suno/audios`、`/suno/tasks`。
+4. 在 **Manage Keys → Create** 输入名称 `Hugging Face Suno`。按需设到期和使用限制；开启 **Allowed APIs** 时须同时允许 `/suno/audios`、`/suno/tasks`。
 
-![真实 Ace 控制台：创建可选专用凭据，图中文字来自历史 Dify 教程](../assets/create-api-key-en.png)
-
-两图来自现有 SunoDify 的固定提交，2026-10-18 取回，实际拍摄日期未单独记录。保留原图，真实凭据和余额不可见；它们只证明控制台操作，不证明 HF 安装或运行成功。[原图来源](../docs/asset-sources.json)。
+上图来自现有 SunoDify 的固定提交，2026-10-18 取回，实际拍摄日期未单独记录。保留原图，真实凭据和余额不可见；它只展示控制台操作，不证明 HF 安装或运行成功。[原图来源](../docs/asset-sources.json)。
 
 只复制 Token 字符串，不带 `Bearer `、引号或图里的脱敏字符。`platform-...` 管理 Token 不能当生成 Key。不要把 Key 放在提示词、URL、共享截图或公开 Static Space secret 中。
 

@@ -40,11 +40,9 @@ A public Static Space can be opened directly and duplicated with **⋮ → Dupli
 
 ![Actual Ace Console: copy a redacted API key or open Manage Keys](../assets/get-api-key-en.png)
 
-4. In **Manage Keys → Create**, name the key `Hugging Face Suno`. The historical screenshot below uses `Dify tutorial`; enter your own name. Set expiry and usage/API restrictions as appropriate. If **Allowed APIs** is enabled, include both `/suno/audios` and `/suno/tasks`.
+4. In **Manage Keys → Create**, name the key `Hugging Face Suno`. Enter your own name. Set expiry and usage/API restrictions as appropriate. If **Allowed APIs** is enabled, include both `/suno/audios` and `/suno/tasks`.
 
-![Actual Ace Console: create an optional dedicated credential; historical name is Dify tutorial](../assets/create-api-key-en.png)
-
-Screenshots are reused unchanged from the existing [SunoDify onboarding](https://github.com/AceDataCloud/SunoDify/tree/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial), fetched 2026-10-18. Original capture date was not separately recorded; they are Ace Console screenshots, **not HF installation or successful-use evidence**. Credentials and balances are redacted. [Asset provenance](../docs/asset-sources.json).
+The screenshot is reused unchanged from the existing [SunoDify onboarding](https://github.com/AceDataCloud/SunoDify/tree/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial), fetched 2026-10-18. Original capture date was not separately recorded; it is Ace Console screenshots, **not HF installation or successful-use evidence**. Credentials and balances are redacted. [Asset provenance](../docs/asset-sources.json).
 
 Copy only the token string. Do not add `Bearer `, quotes, or redaction characters. A `platform-...` management token is not an application generation key. Never paste a key into a prompt, URL, public Space secret, issue, or shared screenshot.
 
